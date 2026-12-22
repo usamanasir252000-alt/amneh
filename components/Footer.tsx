@@ -76,6 +76,7 @@ export default function Footer() {
             )
           )}
         </div>
+        <p className="text-center text-[11px] text-gray-400 tracking-[0.1em] uppercase mb-2">214 Block P, M A Johar Town, Lahore</p>
         <p className="text-center text-[11px] text-gray-400 tracking-widest uppercase">© 2026 amneh. all rights reserved.</p>
       </div>
     </footer>

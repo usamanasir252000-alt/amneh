@@ -125,6 +125,26 @@ export default function ContactPage() {
               <p className="text-[13px] text-gray-600">10:00 AM – 8:00 PM PKT</p>
               <p className="text-[12px] text-gray-400">Closed on Sundays &amp; public holidays</p>
             </div>
+
+            {/* Address */}
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=214+Block+P%2C+M+A+Johar+Town%2C+Lahore"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col gap-3 border border-gray-200 bg-white/60 p-6 hover:border-gray-400 transition duration-200 sm:col-span-2"
+            >
+              <div className="flex items-center gap-3">
+                <svg className="h-5 w-5 text-gray-500" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+                <span className="text-[11px] uppercase tracking-[0.2em] text-gray-900 font-semibold">
+                  Address
+                </span>
+              </div>
+              <p className="text-[13px] text-gray-600">214 Block P, M A Johar Town, Lahore</p>
+              <p className="text-[12px] text-gray-400">Open in Google Maps</p>
+            </a>
           </div>
 
           <div className="mt-12 border-t border-gray-200 pt-8">
