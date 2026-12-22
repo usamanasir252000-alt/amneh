@@ -1,17 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { waChatLink, WHATSAPP_DISPLAY } from "@/lib/contact";
 
 const footerLinks: { label: string; href?: string }[] = [
   { label: "contact us", href: "/contact" },
+  { label: "faqs", href: "/faq" },
   { label: "shipping policy", href: "/shipping" },
-  { label: "rewards", href: "/rewards" },
   { label: "return policy", href: "/returns" },
+  { label: "refund policy", href: "/refund" },
+  { label: "rewards", href: "/rewards" },
 ];
 
 const legalLinks: { label: string; href?: string }[] = [
   { label: "privacy policy", href: "/privacy" },
-  { label: "terms", href: "/terms" },
+  { label: "terms & conditions", href: "/terms" },
 ];
 
 export default function Footer() {
@@ -76,6 +79,12 @@ export default function Footer() {
             )
           )}
         </div>
+        <p className="text-center text-[11px] text-gray-400 tracking-[0.1em] uppercase mb-2">
+          customer service:{" "}
+          <a href={waChatLink()} target="_blank" rel="noopener noreferrer" className="hover:text-gray-700">{WHATSAPP_DISPLAY}</a>
+          {" · "}
+          <a href="mailto:amnehofficial@gmail.com" className="normal-case hover:text-gray-700">amnehofficial@gmail.com</a>
+        </p>
         <p className="text-center text-[11px] text-gray-400 tracking-[0.1em] uppercase mb-2">214 Block P, M A Johar Town, Lahore</p>
         <p className="text-center text-[11px] text-gray-400 tracking-widest uppercase">© 2026 amneh. all rights reserved.</p>
       </div>

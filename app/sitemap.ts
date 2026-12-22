@@ -27,6 +27,8 @@ const STATIC_ROUTES = [
   "/contact",
   "/shipping",
   "/returns",
+  "/refund",
+  "/faq",
   "/privacy",
   "/terms",
 ];

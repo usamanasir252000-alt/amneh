@@ -12,8 +12,9 @@
 // Fallback is the owner's personal number (temporary while the business
 // number is restriction-prone) so chat buttons still reach a live account
 // even if the env var is missing in a deploy.
-export const WHATSAPP_PHONE =
-  process.env.NEXT_PUBLIC_WHATSAPP_PHONE || "923454214815";
+// Hardcoded on purpose (Vercel's NEXT_PUBLIC_WHATSAPP_PHONE is ignored for
+// now). To change the number, edit it here and redeploy.
+export const WHATSAPP_PHONE = "923194867779";
 
 // Human-readable form for policy/contact pages, e.g. "+92 306 8639708".
 // Simple fixed split — good enough for PK numbers (92 + 3-digit prefix).
