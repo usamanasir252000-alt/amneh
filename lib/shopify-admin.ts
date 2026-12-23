@@ -57,7 +57,7 @@ export async function getToken(): Promise<string> {
 
   return token;
 }
-async function shopifyAdminFetch<T>(
+export async function shopifyAdminFetch<T>(
   query: string,
   variables?: Record<string, unknown>,
 ) {
