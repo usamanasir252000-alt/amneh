@@ -172,7 +172,7 @@ function SkincareProductCard({ product, priority = false }: { product: Product; 
           <p className="hidden sm:block text-[13px] text-[#4d9ab5]">{product.tagline}</p>
         )}
         {product.description && (
-          <p className="hidden sm:block mt-2 text-[12px] leading-5 text-gray-500 line-clamp-2">
+          <p className="hidden sm:line-clamp-2 mt-2 text-[12px] leading-5 text-gray-500">
             {product.description}
           </p>
         )}

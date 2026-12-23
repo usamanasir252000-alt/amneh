@@ -1226,6 +1226,49 @@ function MostLoved({ products }: { products: Product[] }) {
 // A customer on a slow/flaky connection (mobile data, in-app browser) sees the
 // real product immediately even if React never finishes hydrating — only the
 // interactive bits below (gallery, add to cart, buy now) need JS.
+// Product description, cut to 2 lines with a "Read more" toggle. The button
+// only appears when the text is actually longer than 2 lines (measured after
+// render), so short descriptions look exactly as before.
+function ProductDescription({ text }: { text: string }) {
+  const [expanded, setExpanded] = useState(false);
+  const [overflows, setOverflows] = useState(false);
+  const ref = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      if (expanded) return;
+      setOverflows(el.scrollHeight > el.clientHeight + 1);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [text, expanded]);
+
+  return (
+    <div className="mb-4 sm:mb-5">
+      <p
+        ref={ref}
+        className={`text-sm leading-6 text-gray-600 whitespace-pre-line ${expanded ? "" : "line-clamp-2"}`}
+      >
+        {text}
+      </p>
+      {(overflows || expanded) && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className="mt-1.5 text-[12px] uppercase tracking-[0.15em] font-semibold text-gray-900 underline underline-offset-4 hover:text-gray-600 transition"
+        >
+          {expanded ? "Read less" : "Read more"}
+        </button>
+      )}
+    </div>
+  );
+}
+
 export default function ProductClient({ product, relatedProducts = [], bundleResults = [] }: { product: Product; relatedProducts?: Product[]; bundleResults?: ResultEntry[] }) {
   const { addItem } = useCart();
 
@@ -1861,11 +1904,7 @@ export default function ProductClient({ product, relatedProducts = [], bundleRes
                 answering "what is this / do I need it?" up front. Set it in
                 Shopify Admin → the product → Description. Hidden until filled;
                 preserves line breaks from Shopify. */}
-            {product.description && (
-              <p className="mb-4 sm:mb-5 text-sm leading-6 text-gray-600 whitespace-pre-line">
-                {product.description}
-              </p>
-            )}
+            {product.description && <ProductDescription text={product.description} />}
 
             {/* Divider + tagline: desktop only, positioned exactly where they
                 sat before (right after price) — skipped on mobile so nothing
